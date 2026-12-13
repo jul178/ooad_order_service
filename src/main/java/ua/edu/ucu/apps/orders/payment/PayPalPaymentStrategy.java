@@ -1,18 +1,35 @@
 package ua.edu.ucu.apps.orders.payment;
 
-/** TODO: accept any account that looks like an e-mail address; count what was charged. */
+/**
+ * Accepts any account that looks like an e-mail address; counts what was charged.
+ */
 public class PayPalPaymentStrategy implements Payment {
+    private final String email;
+    private double charged;
 
     public PayPalPaymentStrategy(String email) {
-        // TODO
+        this.email = email;
     }
 
     @Override
     public boolean pay(double amount) {
-        throw new UnsupportedOperationException("TODO");
+        if (amount <= 0 || !isValidEmail(email)) {
+            return false;
+        }
+        charged += amount;
+        return true;
     }
 
     public double getCharged() {
-        throw new UnsupportedOperationException("TODO");
+        return charged;
+    }
+
+    private static boolean isValidEmail(String address) {
+        if (address == null || address.isBlank()) {
+            return false;
+        }
+        int at = address.indexOf('@');
+        int dot = address.lastIndexOf('.');
+        return at > 0 && dot > at + 1 && dot < address.length() - 1 && !address.contains(" ");
     }
 }
